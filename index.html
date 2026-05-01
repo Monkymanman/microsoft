@@ -972,7 +972,7 @@
                     <p class="game-desc">Test your reaction speed by clicking as fast as you can when the screen turns green.</p>
                     <div class="game-score">
                         <span class="score-label">Best</span>
-                        <span class="score-value">-- ms</span>
+                        <span class="score-value" id="score-reaction">-- ms</span>
                     </div>
                     <button class="play-btn">Play Now</button>
                 </div>
@@ -983,7 +983,7 @@
                     <p class="game-desc">Click the targets as fast as you can to improve your aim and precision.</p>
                     <div class="game-score">
                         <span class="score-label">Best</span>
-                        <span class="score-value">--</span>
+                        <span class="score-value" id="score-aim">--</span>
                     </div>
                     <button class="play-btn">Play Now</button>
                 </div>
@@ -994,7 +994,7 @@
                     <p class="game-desc">Remember the sequence of highlighted squares and repeat it back.</p>
                     <div class="game-score">
                         <span class="score-label">Best</span>
-                        <span class="score-value">--</span>
+                        <span class="score-value" id="score-sequence">--</span>
                     </div>
                     <button class="play-btn">Play Now</button>
                 </div>
@@ -1005,7 +1005,7 @@
                     <p class="game-desc">Remember the longest number sequence you can. The digits appear and disappear.</p>
                     <div class="game-score">
                         <span class="score-label">Best</span>
-                        <span class="score-value">--</span>
+                        <span class="score-value" id="score-number">--</span>
                     </div>
                     <button class="play-btn">Play Now</button>
                 </div>
@@ -1016,7 +1016,7 @@
                     <p class="game-desc">Remember words and identify which ones you've seen before. Build your vocabulary.</p>
                     <div class="game-score">
                         <span class="score-label">Best</span>
-                        <span class="score-value">--</span>
+                        <span class="score-value" id="score-verbal">--</span>
                     </div>
                     <button class="play-btn">Play Now</button>
                 </div>
@@ -1027,7 +1027,7 @@
                     <p class="game-desc">Test your cognitive ability. Remember number sequences and find them in order.</p>
                     <div class="game-score">
                         <span class="score-label">Best</span>
-                        <span class="score-value">--</span>
+                        <span class="score-value" id="score-chimp">--</span>
                     </div>
                     <button class="play-btn">Play Now</button>
                 </div>
@@ -1337,11 +1337,12 @@
         }
 
         // Leaderboard data
-        let leaderboardData = [
+        let defaultLeaderboard = [
             { rank: 1, name: 'AlexSpeed', badge: 'PRO', points: 12450, games: 156, avg: 79.8, avatar: 'A' },
             { rank: 2, name: 'NeuroGamer', badge: null, points: 11890, games: 142, avg: 83.7, avatar: 'N' },
             { rank: 3, name: 'MindMaster', badge: null, points: 10320, games: 98, avg: 105.3, avatar: 'M' }
         ];
+        let leaderboardData = JSON.parse(localStorage.getItem('hb_leaderboard')) || defaultLeaderboard;
 
         function openGame(gameName) {
             if (gameName === 'Aim Trainer') {
@@ -1480,12 +1481,20 @@
             document.getElementById('aim-result-screen').style.display = 'flex';
             document.getElementById('final-score').textContent = finalScore;
             
-            // Add score to leaderboard
-            addScoreToLeaderboard(finalScore);
+            // Update best score for this game (always saved, even if not logged in)
+            const currentBest = localStorage.getItem('hb_best_aim') || 0;
+            if (finalScore > currentBest) {
+                localStorage.setItem('hb_best_aim', finalScore);
+                updateGameCardScore('aim', finalScore);
+            }
             
-            // Update user stats if logged in
+            // Add score to leaderboard only if logged in
             if (currentUser) {
+                addScoreToLeaderboard(finalScore);
                 updateUserStats(finalScore);
+            } else {
+                // Show notification to login
+                showNotification('Login to save your score to the leaderboard!');
             }
         }
 
@@ -1501,7 +1510,29 @@
                 localStorage.setItem('hb_users', JSON.stringify(users));
                 currentUser = users[userIndex];
                 localStorage.setItem('hb_current_user', JSON.stringify(currentUser));
+                
+                // Update the game card score display
+                updateGameCardScore('aim', score);
             }
+        }
+
+        function updateGameCardScore(game, score) {
+            const scoreEl = document.getElementById(`score-${game}`);
+            if (scoreEl) {
+                scoreEl.textContent = score;
+                // Save to localStorage
+                localStorage.setItem(`hb_best_${game}`, score);
+            }
+        }
+
+        function loadBestScores() {
+            const games = ['reaction', 'aim', 'sequence', 'number', 'verbal', 'chimp'];
+            games.forEach(game => {
+                const savedScore = localStorage.getItem(`hb_best_${game}`);
+                if (savedScore) {
+                    updateGameCardScore(game, savedScore);
+                }
+            });
         }
 
         function playAgain() {
@@ -1516,15 +1547,19 @@
         }
 
         function addScoreToLeaderboard(score) {
+            // Use username if logged in, otherwise use "You"
+            const userName = currentUser ? currentUser.username : 'You';
+            const userAvatar = currentUser ? currentUser.username.charAt(0).toUpperCase() : 'Y';
+            
             // Create new entry
             const newEntry = {
                 rank: 0,
-                name: 'You',
-                badge: null,
+                name: userName,
+                badge: currentUser ? 'YOU' : null,
                 points: score * 10,
                 games: 1,
                 avg: score,
-                avatar: 'Y',
+                avatar: userAvatar,
                 isUser: true
             };
             
@@ -1542,6 +1577,9 @@
             
             // Update leaderboard display
             updateLeaderboardDisplay();
+            
+            // Save leaderboard to localStorage
+            localStorage.setItem('hb_leaderboard', JSON.stringify(leaderboardData));
         }
 
         function updateLeaderboardDisplay() {
@@ -1600,6 +1638,7 @@
 
         // Initialize user session on page load
         initUserSession();
+        loadBestScores();
     </script>
 </body>
 </html>
