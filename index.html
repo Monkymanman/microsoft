@@ -92,12 +92,125 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
+            cursor: pointer;
         }
 
         .nav-links {
             display: flex;
             gap: 40px;
             list-style: none;
+            align-items: center;
+        }
+
+        .nav-user {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-pink));
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 16px;
+            color: white;
+            transition: transform 0.3s ease;
+        }
+
+        .user-avatar-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .login-btn {
+            padding: 10px 25px;
+            background: transparent;
+            border: 2px solid var(--accent-green);
+            color: var(--accent-green);
+            font-family: 'Outfit', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .login-btn:hover {
+            background: var(--accent-green);
+            color: var(--bg-dark);
+        }
+
+        .user-menu {
+            position: relative;
+        }
+
+        .user-dropdown {
+            position: absolute;
+            top: 50px;
+            right: 0;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 15px;
+            min-width: 200px;
+            display: none;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .user-dropdown.active {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .dropdown-header {
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 10px;
+        }
+
+        .dropdown-name {
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .dropdown-email {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .dropdown-item {
+            display: block;
+            padding: 12px 15px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .dropdown-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+        }
+
+        .dropdown-item.logout {
+            color: var(--accent-pink);
+            border-top: 1px solid var(--border);
+            margin-top: 10px;
+            padding-top: 15px;
         }
 
         .nav-links a {
@@ -462,6 +575,354 @@
                 display: none;
             }
         }
+
+        /* Game Overlay & Modal */
+        .game-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .game-container {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            width: 90%;
+            max-width: 600px;
+            padding: 30px;
+            position: relative;
+        }
+
+        .game-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 32px;
+            cursor: pointer;
+            transition: color 0.3s ease;
+            line-height: 1;
+        }
+
+        .game-close:hover {
+            color: var(--accent-pink);
+        }
+
+        .game-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .game-header h2 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--accent-pink), var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .game-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+        }
+
+        .game-stat {
+            text-align: center;
+        }
+
+        .game-stat .stat-label {
+            display: block;
+            font-size: 12px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .game-stat .stat-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 32px;
+            font-weight: 600;
+            color: var(--accent-green);
+        }
+
+        .game-area {
+            min-height: 350px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Aim Trainer Game */
+        .aim-start-screen {
+            text-align: center;
+        }
+
+        .aim-start-screen h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .aim-start-screen p {
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+        }
+
+        .start-btn {
+            padding: 15px 50px;
+            background: var(--accent-pink);
+            border: none;
+            color: white;
+            font-family: 'Outfit', sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .start-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(255, 51, 102, 0.5);
+        }
+
+        .aim-game-screen {
+            width: 100%;
+            height: 350px;
+            position: relative;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 12px;
+            cursor: crosshair;
+        }
+
+        .target {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: radial-gradient(circle, var(--accent-pink) 0%, var(--accent-cyan) 100%);
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 0 20px var(--accent-pink);
+            animation: targetPulse 0.5s ease infinite;
+            transition: transform 0.1s ease;
+        }
+
+        .target:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes targetPulse {
+            0%, 100% { box-shadow: 0 0 20px var(--accent-pink); }
+            50% { box-shadow: 0 0 35px var(--accent-pink); }
+        }
+
+        .aim-result-screen {
+            text-align: center;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .aim-result-screen h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: var(--accent-pink);
+        }
+
+        .final-score {
+            margin: 30px 0;
+        }
+
+        .final-score .score-label {
+            display: block;
+            font-size: 14px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .final-score .score-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 72px;
+            font-weight: 700;
+            color: var(--accent-green);
+            text-shadow: 0 0 30px rgba(0, 255, 136, 0.5);
+        }
+
+        .play-again-btn {
+            padding: 15px 40px;
+            background: var(--accent-green);
+            border: none;
+            color: var(--bg-dark);
+            font-family: 'Outfit', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-right: 15px;
+        }
+
+        .play-again-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.5);
+        }
+
+        .back-btn {
+            padding: 15px 30px;
+            background: transparent;
+            border: 2px solid var(--text-secondary);
+            color: var(--text-secondary);
+            font-family: 'Outfit', sans-serif;
+            font-size: 16px;
+            font-weight: 500;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            border-color: var(--text-primary);
+            color: var(--text-primary);
+        }
+
+        /* User row highlight */
+        .leaderboard-row.user-row {
+            background: rgba(0, 255, 136, 0.1);
+            border-left: 3px solid var(--accent-green);
+        }
+
+        /* Auth Modal Styles */
+        .auth-container {
+            max-width: 400px;
+        }
+
+        .auth-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 12px;
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            font-family: 'Outfit', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .auth-tab.active {
+            background: var(--accent-green);
+            border-color: var(--accent-green);
+            color: var(--bg-dark);
+        }
+
+        .auth-tab:hover:not(.active) {
+            border-color: var(--text-secondary);
+            color: var(--text-primary);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-family: 'Outfit', sans-serif;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--accent-green);
+        }
+
+        .form-group input::placeholder {
+            color: var(--text-secondary);
+        }
+
+        .auth-submit {
+            width: 100%;
+            padding: 14px;
+            background: var(--accent-green);
+            border: none;
+            color: var(--bg-dark);
+            font-family: 'Outfit', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .auth-submit:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.4);
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--bg-card);
+            border: 1px solid var(--accent-green);
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 14px;
+            z-index: 2000;
+            opacity: 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .notification.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
     </style>
 </head>
 <body>
@@ -469,11 +930,14 @@
     <div class="grid-lines"></div>
 
     <nav>
-        <div class="logo">HUMAN BENCHMARK</div>
+        <div class="logo" onclick="showHome()">HUMAN BENCHMARK</div>
         <ul class="nav-links">
             <li><a href="#games">Games</a></li>
             <li><a href="#leaderboard">Leaderboard</a></li>
             <li><a href="#about">About</a></li>
+            <li class="nav-user" id="nav-user-section">
+                <button class="login-btn" onclick="openLoginModal()">Login</button>
+            </li>
         </ul>
     </nav>
 
@@ -610,76 +1074,6 @@
                     <span class="stat-cell">98</span>
                     <span class="stat-cell">105.3</span>
                 </div>
-                <div class="leaderboard-row">
-                    <span class="rank">4</span>
-                    <div class="user-info">
-                        <div class="user-avatar">B</div>
-                        <span class="user-name">BrainWave</span>
-                    </div>
-                    <span class="stat-cell points-cell">9,780</span>
-                    <span class="stat-cell">87</span>
-                    <span class="stat-cell">112.4</span>
-                </div>
-                <div class="leaderboard-row">
-                    <span class="rank">5</span>
-                    <div class="user-info">
-                        <div class="user-avatar">C</div>
-                        <span class="user-name">CognitivePro</span>
-                    </div>
-                    <span class="stat-cell points-cell">8,950</span>
-                    <span class="stat-cell">76</span>
-                    <span class="stat-cell">117.8</span>
-                </div>
-                <div class="leaderboard-row">
-                    <span class="rank">6</span>
-                    <div class="user-info">
-                        <div class="user-avatar">S</div>
-                        <span class="user-name">SwiftMind</span>
-                    </div>
-                    <span class="stat-cell points-cell">8,420</span>
-                    <span class="stat-cell">64</span>
-                    <span class="stat-cell">131.6</span>
-                </div>
-                <div class="leaderboard-row">
-                    <span class="rank">7</span>
-                    <div class="user-info">
-                        <div class="user-avatar">P</div>
-                        <span class="user-name">PeakPerformer</span>
-                    </div>
-                    <span class="stat-cell points-cell">7,890</span>
-                    <span class="stat-cell">58</span>
-                    <span class="stat-cell">136.0</span>
-                </div>
-                <div class="leaderboard-row">
-                    <span class="rank">8</span>
-                    <div class="user-info">
-                        <div class="user-avatar">T</div>
-                        <span class="user-name">ThinkTank</span>
-                    </div>
-                    <span class="stat-cell points-cell">7,340</span>
-                    <span class="stat-cell">52</span>
-                    <span class="stat-cell">141.2</span>
-                </div>
-                <div class="leaderboard-row">
-                    <span class="rank">9</span>
-                    <div class="user-info">
-                        <div class="user-avatar">F</div>
-                        <span class="user-name">FastThinker</span>
-                    </div>
-                    <span class="stat-cell points-cell">6,780</span>
-                    <span class="stat-cell">45</span>
-                    <span class="stat-cell">150.7</span>
-                </div>
-                <div class="leaderboard-row">
-                    <span class="rank">10</span>
-                    <div class="user-info">
-                        <div class="user-avatar">G</div>
-                        <span class="user-name">GeniusBound</span>
-                    </div>
-                    <span class="stat-cell points-cell">6,210</span>
-                    <span class="stat-cell">41</span>
-                    <span class="stat-cell">151.5</span>
-                </div>
             </div>
         </section>
 
@@ -690,8 +1084,496 @@
     </main>
 
     <script>
+        // User account system
+        let currentUser = null;
+        let users = JSON.parse(localStorage.getItem('hb_users')) || [];
+
+        // Game state
+        let gameState = {
+            aimTrainer: {
+                score: 0,
+                timeLeft: 20,
+                isPlaying: false,
+                targets: []
+            }
+        };
+
+        // Initialize user session
+        function initUserSession() {
+            const savedUser = localStorage.getItem('hb_current_user');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                updateNavUser();
+            }
+        }
+
+        function updateNavUser() {
+            const navUserSection = document.getElementById('nav-user-section');
+            if (currentUser) {
+                navUserSection.innerHTML = `
+                    <div class="user-menu">
+                        <button class="user-avatar-btn" onclick="toggleUserDropdown()">${currentUser.username.charAt(0).toUpperCase()}</button>
+                        <div class="user-dropdown" id="user-dropdown">
+                            <div class="dropdown-header">
+                                <div class="dropdown-name">${currentUser.username}</div>
+                                <div class="dropdown-email">${currentUser.email}</div>
+                            </div>
+                            <div class="dropdown-item" onclick="showProfile()">My Profile</div>
+                            <div class="dropdown-item" onclick="showStats()">My Stats</div>
+                            <div class="dropdown-item logout" onclick="logout()">Logout</div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                navUserSection.innerHTML = `
+                    <button class="login-btn" onclick="openLoginModal()">Login</button>
+                `;
+            }
+        }
+
+        function toggleUserDropdown() {
+            const dropdown = document.getElementById('user-dropdown');
+            dropdown.classList.toggle('active');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.user-menu')) {
+                const dropdown = document.getElementById('user-dropdown');
+                if (dropdown) dropdown.classList.remove('active');
+            }
+        });
+
+        function openLoginModal() {
+            const modal = createAuthModal();
+            document.body.appendChild(modal);
+        }
+
+        function createAuthModal() {
+            const overlay = document.createElement('div');
+            overlay.className = 'game-overlay';
+            overlay.id = 'auth-overlay';
+            overlay.innerHTML = `
+                <div class="game-container auth-container">
+                    <button class="game-close" onclick="closeAuthModal()">×</button>
+                    <div class="auth-tabs">
+                        <button class="auth-tab active" data-tab="login" onclick="switchAuthTab('login')">Login</button>
+                        <button class="auth-tab" data-tab="register" onclick="switchAuthTab('register')">Sign Up</button>
+                    </div>
+                    <div class="auth-content">
+                        <div class="auth-form" id="login-form">
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" id="login-email" placeholder="your@email.com">
+                            </div>
+                            <div class="form-group">
+                                <label>Password</label>
+                                <input type="password" id="login-password" placeholder="••••••••">
+                            </div>
+                            <button class="auth-submit" onclick="login()">Login</button>
+                        </div>
+                        <div class="auth-form" id="register-form" style="display: none;">
+                            <div class="form-group">
+                                <label>Username</label>
+                                <input type="text" id="register-username" placeholder="Choose a username">
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" id="register-email" placeholder="your@email.com">
+                            </div>
+                            <div class="form-group">
+                                <label>Password</label>
+                                <input type="password" id="register-password" placeholder="Create a password">
+                            </div>
+                            <div class="form-group">
+                                <label>Confirm Password</label>
+                                <input type="password" id="register-confirm" placeholder="Confirm password">
+                            </div>
+                            <button class="auth-submit" onclick="register()">Create Account</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            return overlay;
+        }
+
+        function switchAuthTab(tab) {
+            document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+            document.querySelector(`[data-tab="${tab}"]`).classList.add('active');
+            
+            if (tab === 'login') {
+                document.getElementById('login-form').style.display = 'block';
+                document.getElementById('register-form').style.display = 'none';
+            } else {
+                document.getElementById('login-form').style.display = 'none';
+                document.getElementById('register-form').style.display = 'block';
+            }
+        }
+
+        function login() {
+            const email = document.getElementById('login-email').value.trim();
+            const password = document.getElementById('login-password').value;
+            
+            if (!email || !password) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                currentUser = user;
+                localStorage.setItem('hb_current_user', JSON.stringify(user));
+                updateNavUser();
+                closeAuthModal();
+                showNotification(`Welcome back, ${user.username}!`);
+            } else {
+                alert('Invalid email or password');
+            }
+        }
+
+        function register() {
+            const username = document.getElementById('register-username').value.trim();
+            const email = document.getElementById('register-email').value.trim();
+            const password = document.getElementById('register-password').value;
+            const confirm = document.getElementById('register-confirm').value;
+            
+            if (!username || !email || !password || !confirm) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            if (username.length < 3) {
+                alert('Username must be at least 3 characters');
+                return;
+            }
+            
+            if (password.length < 6) {
+                alert('Password must be at least 6 characters');
+                return;
+            }
+            
+            if (password !== confirm) {
+                alert('Passwords do not match');
+                return;
+            }
+            
+            if (users.find(u => u.email === email)) {
+                alert('Email already registered');
+                return;
+            }
+            
+            if (users.find(u => u.username.toLowerCase() === username.toLowerCase())) {
+                alert('Username already taken');
+                return;
+            }
+            
+            const newUser = {
+                id: Date.now(),
+                username,
+                email,
+                password,
+                createdAt: new Date().toISOString(),
+                stats: {
+                    totalGames: 0,
+                    totalScore: 0,
+                    aimTrainerBest: 0
+                }
+            };
+            
+            users.push(newUser);
+            localStorage.setItem('hb_users', JSON.stringify(users));
+            
+            currentUser = newUser;
+            localStorage.setItem('hb_current_user', JSON.stringify(newUser));
+            updateNavUser();
+            closeAuthModal();
+            showNotification(`Welcome, ${username}! Account created successfully.`);
+        }
+
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('hb_current_user');
+            updateNavUser();
+            showNotification('Logged out successfully');
+        }
+
+        function closeAuthModal() {
+            const overlay = document.getElementById('auth-overlay');
+            if (overlay) overlay.remove();
+        }
+
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => notification.classList.add('show'), 10);
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        function showHome() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showProfile() {
+            if (!currentUser) {
+                openLoginModal();
+                return;
+            }
+            alert(`Profile: ${currentUser.username}\nEmail: ${currentUser.email}\nMember since: ${new Date(currentUser.createdAt).toLocaleDateString()}`);
+        }
+
+        function showStats() {
+            if (!currentUser) {
+                openLoginModal();
+                return;
+            }
+            alert(`Your Stats:\nTotal Games: ${currentUser.stats.totalGames}\nTotal Score: ${currentUser.stats.totalScore}\nAim Trainer Best: ${currentUser.stats.aimTrainerBest}`);
+        }
+
+        // Leaderboard data
+        let leaderboardData = [
+            { rank: 1, name: 'AlexSpeed', badge: 'PRO', points: 12450, games: 156, avg: 79.8, avatar: 'A' },
+            { rank: 2, name: 'NeuroGamer', badge: null, points: 11890, games: 142, avg: 83.7, avatar: 'N' },
+            { rank: 3, name: 'MindMaster', badge: null, points: 10320, games: 98, avg: 105.3, avatar: 'M' }
+        ];
+
         function openGame(gameName) {
-            alert(`🎮 ${gameName} is coming soon!\n\nThis is a placeholder page. The full game will be available in a future update.`);
+            if (gameName === 'Aim Trainer') {
+                openAimTrainer();
+            } else {
+                alert(`🎮 ${gameName} is coming soon!\n\nThis is a placeholder page. The full game will be available in a future update.`);
+            }
+        }
+
+        // Aim Trainer Game
+        function openAimTrainer() {
+            const modal = createGameModal('aim-trainer');
+            document.body.appendChild(modal);
+            startAimTrainer();
+        }
+
+        function createGameModal(gameType) {
+            const overlay = document.createElement('div');
+            overlay.className = 'game-overlay';
+            overlay.id = 'game-overlay';
+            
+            if (gameType === 'aim-trainer') {
+                overlay.innerHTML = `
+                    <div class="game-container aim-trainer-game">
+                        <button class="game-close" onclick="closeGame()">×</button>
+                        <div class="game-header">
+                            <h2>Aim Trainer</h2>
+                            <div class="game-stats">
+                                <div class="game-stat">
+                                    <span class="stat-label">Score</span>
+                                    <span class="stat-value" id="aim-score">0</span>
+                                </div>
+                                <div class="game-stat">
+                                    <span class="stat-label">Time</span>
+                                    <span class="stat-value" id="aim-timer">20</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="game-area" id="aim-game-area">
+                            <div class="aim-start-screen" id="aim-start-screen">
+                                <h3>Ready to test your aim?</h3>
+                                <p>Click as many targets as you can in 20 seconds!</p>
+                                <button class="start-btn" onclick="startAimGame()">START</button>
+                            </div>
+                            <div class="aim-game-screen" id="aim-game-screen" style="display: none;">
+                                <div class="target" id="aim-target" onclick="hitTarget()"></div>
+                            </div>
+                            <div class="aim-result-screen" id="aim-result-screen" style="display: none;">
+                                <h3>Time's Up!</h3>
+                                <div class="final-score">
+                                    <span class="score-label">Your Score</span>
+                                    <span class="score-number" id="final-score">0</span>
+                                </div>
+                                <button class="play-again-btn" onclick="playAgain()">Play Again</button>
+                                <button class="back-btn" onclick="closeGame()">Back to Menu</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            return overlay;
+        }
+
+        let aimTimer = null;
+        let aimGameArea, aimTarget, aimScoreEl, aimTimerEl;
+
+        function startAimTrainer() {
+            gameState.aimTrainer.score = 0;
+            gameState.aimTrainer.timeLeft = 20;
+            
+            setTimeout(() => {
+                aimGameArea = document.getElementById('aim-game-area');
+                aimTarget = document.getElementById('aim-target');
+                aimScoreEl = document.getElementById('aim-score');
+                aimTimerEl = document.getElementById('aim-timer');
+            }, 100);
+        }
+
+        function startAimGame() {
+            document.getElementById('aim-start-screen').style.display = 'none';
+            document.getElementById('aim-game-screen').style.display = 'block';
+            
+            gameState.aimTrainer.score = 0;
+            gameState.aimTrainer.timeLeft = 20;
+            
+            updateAimDisplay();
+            spawnTarget();
+            
+            aimTimer = setInterval(() => {
+                gameState.aimTrainer.timeLeft--;
+                updateAimDisplay();
+                
+                if (gameState.aimTrainer.timeLeft <= 0) {
+                    endAimGame();
+                }
+            }, 1000);
+        }
+
+        function spawnTarget() {
+            const gameArea = document.getElementById('aim-game-screen');
+            const gameRect = gameArea.getBoundingClientRect();
+            
+            // Target size
+            const targetSize = 50;
+            
+            // Random position within bounds
+            const maxX = gameRect.width - targetSize - 20;
+            const maxY = gameRect.height - targetSize - 20;
+            
+            const x = Math.random() * maxX + 10;
+            const y = Math.random() * maxY + 10;
+            
+            aimTarget.style.left = x + 'px';
+            aimTarget.style.top = y + 'px';
+            aimTarget.style.display = 'block';
+        }
+
+        function hitTarget() {
+            gameState.aimTrainer.score++;
+            updateAimDisplay();
+            spawnTarget();
+        }
+
+        function updateAimDisplay() {
+            if (aimScoreEl) aimScoreEl.textContent = gameState.aimTrainer.score;
+            if (aimTimerEl) aimTimerEl.textContent = gameState.aimTrainer.timeLeft;
+        }
+
+        function endAimGame() {
+            clearInterval(aimTimer);
+            
+            const finalScore = gameState.aimTrainer.score;
+            
+            document.getElementById('aim-game-screen').style.display = 'none';
+            document.getElementById('aim-result-screen').style.display = 'flex';
+            document.getElementById('final-score').textContent = finalScore;
+            
+            // Add score to leaderboard
+            addScoreToLeaderboard(finalScore);
+            
+            // Update user stats if logged in
+            if (currentUser) {
+                updateUserStats(finalScore);
+            }
+        }
+
+        function updateUserStats(score) {
+            // Find and update current user in the users array
+            const userIndex = users.findIndex(u => u.id === currentUser.id);
+            if (userIndex !== -1) {
+                users[userIndex].stats.totalGames++;
+                users[userIndex].stats.totalScore += score;
+                if (score > users[userIndex].stats.aimTrainerBest) {
+                    users[userIndex].stats.aimTrainerBest = score;
+                }
+                localStorage.setItem('hb_users', JSON.stringify(users));
+                currentUser = users[userIndex];
+                localStorage.setItem('hb_current_user', JSON.stringify(currentUser));
+            }
+        }
+
+        function playAgain() {
+            document.getElementById('aim-result-screen').style.display = 'none';
+            document.getElementById('aim-start-screen').style.display = 'flex';
+        }
+
+        function closeGame() {
+            clearInterval(aimTimer);
+            const overlay = document.getElementById('game-overlay');
+            if (overlay) overlay.remove();
+        }
+
+        function addScoreToLeaderboard(score) {
+            // Create new entry
+            const newEntry = {
+                rank: 0,
+                name: 'You',
+                badge: null,
+                points: score * 10,
+                games: 1,
+                avg: score,
+                avatar: 'Y',
+                isUser: true
+            };
+            
+            // Add to leaderboard and sort
+            leaderboardData.push(newEntry);
+            leaderboardData.sort((a, b) => b.points - a.points);
+            
+            // Keep top 3
+            leaderboardData = leaderboardData.slice(0, 3);
+            
+            // Update ranks
+            leaderboardData.forEach((entry, index) => {
+                entry.rank = index + 1;
+            });
+            
+            // Update leaderboard display
+            updateLeaderboardDisplay();
+        }
+
+        function updateLeaderboardDisplay() {
+            const leaderboardBody = document.querySelector('.leaderboard-container');
+            if (!leaderboardBody) return;
+            
+            // Remove old rows (keep header)
+            const header = leaderboardBody.querySelector('.leaderboard-header');
+            leaderboardBody.innerHTML = '';
+            leaderboardBody.appendChild(header);
+            
+            // Add new rows
+            leaderboardData.forEach(entry => {
+                const row = document.createElement('div');
+                row.className = 'leaderboard-row' + (entry.isUser ? ' user-row' : '');
+                
+                const medal = entry.rank === 1 ? '🥇' : entry.rank === 2 ? '🥈' : entry.rank === 3 ? '🥉' : entry.rank;
+                const badge = entry.badge ? `<span class="user-badge">${entry.badge}</span>` : '';
+                
+                row.innerHTML = `
+                    <span class="rank rank-${entry.rank}">${medal}</span>
+                    <div class="user-info">
+                        <div class="user-avatar">${entry.avatar}</div>
+                        <span class="user-name">${entry.name}${badge}</span>
+                    </div>
+                    <span class="stat-cell points-cell">${entry.points.toLocaleString()}</span>
+                    <span class="stat-cell">${entry.games}</span>
+                    <span class="stat-cell">${entry.avg}</span>
+                `;
+                
+                leaderboardBody.appendChild(row);
+            });
         }
 
         // Add smooth reveal animation on scroll
@@ -715,6 +1597,9 @@
             el.style.transition = `all 0.6s ease ${index * 0.1}s`;
             observer.observe(el);
         });
+
+        // Initialize user session on page load
+        initUserSession();
     </script>
 </body>
 </html>
