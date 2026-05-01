@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Human Benchmark - Test Your Brain</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0a0f;
+            --bg-card: #12121a;
+            --accent-green: #00ff88;
+            --accent-pink: #ff3366;
+            --accent-cyan: #00ccff;
+            --accent-yellow: #ffcc00;
+            --accent-purple: #aa55ff;
+            --text-primary: #ffffff;
+            --text-secondary: #8888aa;
+            --border: #2a2a3a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(0, 255, 136, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 51, 102, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(0, 204, 255, 0.02) 0%, transparent 70%);
+        }
+
+        .grid-lines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 20px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 15, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            background: linear-gradient(135deg, var(--accent-green), var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-green);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Main Content */
+        main {
+            position: relative;
+            z-index: 1;
+            padding-top: 100px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 80px 20px 60px;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .hero h1 span {
+            display: block;
+            font-size: 24px;
+            font-weight: 400;
+            color: var(--text-secondary);
+            margin-top: 10px;
+            letter-spacing: 2px;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-top: 50px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 36px;
+            font-weight: 600;
+            color: var(--accent-green);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 5px;
+        }
+
+        /* Games Section */
+        .section {
+            padding: 60px 60px 100px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 32px;
+            background: linear-gradient(180deg, var(--accent-green), var(--accent-cyan));
+            border-radius: 2px;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .game-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 30px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--card-accent, var(--accent-green));
+            opacity: 0.8;
+        }
+
+        .game-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 255, 136, 0.15);
+            border-color: var(--card-accent, var(--accent-green));
+        }
+
+        .game-card:nth-child(1) { --card-accent: var(--accent-green); }
+        .game-card:nth-child(2) { --card-accent: var(--accent-pink); }
+        .game-card:nth-child(3) { --card-accent: var(--accent-cyan); }
+        .game-card:nth-child(4) { --card-accent: var(--accent-yellow); }
+        .game-card:nth-child(5) { --card-accent: var(--accent-purple); }
+        .game-card:nth-child(6) { --card-accent: var(--accent-pink); }
+
+        .game-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .game-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .game-desc {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .game-score {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 16px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .score-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .score-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--card-accent, var(--accent-green));
+        }
+
+        .play-btn {
+            width: 100%;
+            padding: 14px;
+            background: transparent;
+            border: 2px solid var(--card-accent, var(--accent-green));
+            color: var(--card-accent, var(--accent-green));
+            font-family: 'Outfit', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .play-btn:hover {
+            background: var(--card-accent, var(--accent-green));
+            color: var(--bg-dark);
+        }
+
+        /* Leaderboard Section */
+        .leaderboard-container {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .leaderboard-header {
+            display: grid;
+            grid-template-columns: 80px 1fr 150px 150px 150px;
+            padding: 20px 30px;
+            background: rgba(255,255,255,0.03);
+            border-bottom: 1px solid var(--border);
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .leaderboard-row {
+            display: grid;
+            grid-template-columns: 80px 1fr 150px 150px 150px;
+            padding: 20px 30px;
+            border-bottom: 1px solid var(--border);
+            align-items: center;
+            transition: background 0.3s ease;
+        }
+
+        .leaderboard-row:last-child {
+            border-bottom: none;
+        }
+
+        .leaderboard-row:hover {
+            background: rgba(255,255,255,0.02);
+        }
+
+        .rank {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .rank-1 { color: #ffd700; }
+        .rank-2 { color: #c0c0c0; }
+        .rank-3 { color: #cd7f32; }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-green), var(--accent-cyan));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .user-name {
+            font-weight: 500;
+        }
+
+        .user-badge {
+            font-size: 10px;
+            padding: 3px 8px;
+            background: rgba(0, 255, 136, 0.2);
+            color: var(--accent-green);
+            border-radius: 4px;
+            margin-left: 10px;
+        }
+
+        .stat-cell {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+        }
+
+        .points-cell {
+            color: var(--accent-green);
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px;
+            border-top: 1px solid var(--border);
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        footer a {
+            color: var(--accent-green);
+            text-decoration: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .games-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            .section {
+                padding: 40px 20px;
+            }
+
+            .games-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .leaderboard-header,
+            .leaderboard-row {
+                grid-template-columns: 60px 1fr 100px;
+            }
+
+            .leaderboard-header > *:nth-child(4),
+            .leaderboard-header > *:nth-child(5),
+            .leaderboard-row > *:nth-child(4),
+            .leaderboard-row > *:nth-child(5) {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-pattern"></div>
+    <div class="grid-lines"></div>
+
+    <nav>
+        <div class="logo">HUMAN BENCHMARK</div>
+        <ul class="nav-links">
+            <li><a href="#games">Games</a></li>
+            <li><a href="#leaderboard">Leaderboard</a></li>
+            <li><a href="#about">About</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <h1>
+                Test Your Brain
+                <span>Cognitive Training Games</span>
+            </h1>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-value">2.4M</div>
+                    <div class="stat-label">Total Tests</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">156K</div>
+                    <div class="stat-label">Active Players</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">89M</div>
+                    <div class="stat-label">Games Played</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="games" class="section">
+            <h2 class="section-title">Choose a Game</h2>
+            <div class="games-grid">
+                <div class="game-card" onclick="openGame('Reaction Time')">
+                    <span class="game-icon">⚡</span>
+                    <h3 class="game-title">Reaction Time</h3>
+                    <p class="game-desc">Test your reaction speed by clicking as fast as you can when the screen turns green.</p>
+                    <div class="game-score">
+                        <span class="score-label">Best</span>
+                        <span class="score-value">-- ms</span>
+                    </div>
+                    <button class="play-btn">Play Now</button>
+                </div>
+
+                <div class="game-card" onclick="openGame('Aim Trainer')">
+                    <span class="game-icon">🎯</span>
+                    <h3 class="game-title">Aim Trainer</h3>
+                    <p class="game-desc">Click the targets as fast as you can to improve your aim and precision.</p>
+                    <div class="game-score">
+                        <span class="score-label">Best</span>
+                        <span class="score-value">--</span>
+                    </div>
+                    <button class="play-btn">Play Now</button>
+                </div>
+
+                <div class="game-card" onclick="openGame('Sequence Memory')">
+                    <span class="game-icon">🔢</span>
+                    <h3 class="game-title">Sequence Memory</h3>
+                    <p class="game-desc">Remember the sequence of highlighted squares and repeat it back.</p>
+                    <div class="game-score">
+                        <span class="score-label">Best</span>
+                        <span class="score-value">--</span>
+                    </div>
+                    <button class="play-btn">Play Now</button>
+                </div>
+
+                <div class="game-card" onclick="openGame('Number Memory')">
+                    <span class="game-icon">📊</span>
+                    <h3 class="game-title">Number Memory</h3>
+                    <p class="game-desc">Remember the longest number sequence you can. The digits appear and disappear.</p>
+                    <div class="game-score">
+                        <span class="score-label">Best</span>
+                        <span class="score-value">--</span>
+                    </div>
+                    <button class="play-btn">Play Now</button>
+                </div>
+
+                <div class="game-card" onclick="openGame('Verbal Memory')">
+                    <span class="game-icon">📝</span>
+                    <h3 class="game-title">Verbal Memory</h3>
+                    <p class="game-desc">Remember words and identify which ones you've seen before. Build your vocabulary.</p>
+                    <div class="game-score">
+                        <span class="score-label">Best</span>
+                        <span class="score-value">--</span>
+                    </div>
+                    <button class="play-btn">Play Now</button>
+                </div>
+
+                <div class="game-card" onclick="openGame('Chimp Test')">
+                    <span class="game-icon">🐵</span>
+                    <h3 class="game-title">Chimp Test</h3>
+                    <p class="game-desc">Test your cognitive ability. Remember number sequences and find them in order.</p>
+                    <div class="game-score">
+                        <span class="score-label">Best</span>
+                        <span class="score-value">--</span>
+                    </div>
+                    <button class="play-btn">Play Now</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="leaderboard" class="section">
+            <h2 class="section-title">Global Leaderboard</h2>
+            <div class="leaderboard-container">
+                <div class="leaderboard-header">
+                    <span>Rank</span>
+                    <span>Player</span>
+                    <span>Points</span>
+                    <span>Games</span>
+                    <span>Avg Score</span>
+                </div>
+                <div class="leaderboard-row">
+                    <span class="rank rank-1">🥇</span>
+                    <div class="user-info">
+                        <div class="user-avatar">A</div>
+                        <span class="user-name">AlexSpeed<span class="user-badge">PRO</span></span>
+                    </div>
+                    <span class="stat-cell points-cell">12,450</span>
+                    <span class="stat-cell">156</span>
+                    <span class="stat-cell">79.8</span>
+                </div>
+                <div class="leaderboard-row">
+                    <span class="rank rank-2">🥈</span>
+                    <div class="user-info">
+                        <div class="user-avatar">N</div>
+                        <span class="user-name">NeuroGamer</span>
+                    </div>
+                    <span class="stat-cell points-cell">11,890</span>
+                    <span class="stat-cell">142</span>
+                    <span class="stat-cell">83.7</span>
+                </div>
+                <div class="leaderboard-row">
+                    <span class="rank rank-3">🥉</span>
+                    <div class="user-info">
+                        <div class="user-avatar">M</div>
+                        <span class="user-name">MindMaster</span>
+                    </div>
+                    <span class="stat-cell points-cell">10,320</span>
+                    <span class="stat-cell">98</span>
+                    <span class="stat-cell">105.3</span>
+                </div>
+                <div class="leaderboard-row">
+                    <span class="rank">4</span>
+                    <div class="user-info">
+                        <div class="user-avatar">B</div>
+                        <span class="user-name">BrainWave</span>
+                    </div>
+                    <span class="stat-cell points-cell">9,780</span>
+                    <span class="stat-cell">87</span>
+                    <span class="stat-cell">112.4</span>
+                </div>
+                <div class="leaderboard-row">
+                    <span class="rank">5</span>
+                    <div class="user-info">
+                        <div class="user-avatar">C</div>
+                        <span class="user-name">CognitivePro</span>
+                    </div>
+                    <span class="stat-cell points-cell">8,950</span>
+                    <span class="stat-cell">76</span>
+                    <span class="stat-cell">117.8</span>
+                </div>
+                <div class="leaderboard-row">
+                    <span class="rank">6</span>
+                    <div class="user-info">
+                        <div class="user-avatar">S</div>
+                        <span class="user-name">SwiftMind</span>
+                    </div>
+                    <span class="stat-cell points-cell">8,420</span>
+                    <span class="stat-cell">64</span>
+                    <span class="stat-cell">131.6</span>
+                </div>
+                <div class="leaderboard-row">
+                    <span class="rank">7</span>
+                    <div class="user-info">
+                        <div class="user-avatar">P</div>
+                        <span class="user-name">PeakPerformer</span>
+                    </div>
+                    <span class="stat-cell points-cell">7,890</span>
+                    <span class="stat-cell">58</span>
+                    <span class="stat-cell">136.0</span>
+                </div>
+                <div class="leaderboard-row">
+                    <span class="rank">8</span>
+                    <div class="user-info">
+                        <div class="user-avatar">T</div>
+                        <span class="user-name">ThinkTank</span>
+                    </div>
+                    <span class="stat-cell points-cell">7,340</span>
+                    <span class="stat-cell">52</span>
+                    <span class="stat-cell">141.2</span>
+                </div>
+                <div class="leaderboard-row">
+                    <span class="rank">9</span>
+                    <div class="user-info">
+                        <div class="user-avatar">F</div>
+                        <span class="user-name">FastThinker</span>
+                    </div>
+                    <span class="stat-cell points-cell">6,780</span>
+                    <span class="stat-cell">45</span>
+                    <span class="stat-cell">150.7</span>
+                </div>
+                <div class="leaderboard-row">
+                    <span class="rank">10</span>
+                    <div class="user-info">
+                        <div class="user-avatar">G</div>
+                        <span class="user-name">GeniusBound</span>
+                    </div>
+                    <span class="stat-cell points-cell">6,210</span>
+                    <span class="stat-cell">41</span>
+                    <span class="stat-cell">151.5</span>
+                </div>
+            </div>
+        </section>
+
+        <footer id="about">
+            <p>Human Benchmark Clone — Train Your Brain</p>
+            <p style="margin-top: 10px; font-size: 12px;">© 2026 All rights reserved.</p>
+        </footer>
+    </main>
+
+    <script>
+        function openGame(gameName) {
+            alert(`🎮 ${gameName} is coming soon!\n\nThis is a placeholder page. The full game will be available in a future update.`);
+        }
+
+        // Add smooth reveal animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.game-card, .leaderboard-row').forEach((el, index) => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = `all 0.6s ease ${index * 0.1}s`;
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
